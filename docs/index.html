@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tách đơn sao cho rẻ nhất?</title>
+<meta name="description" content="Nhập giỏ hàng và voucher, xem cách chia đơn trả ít tiền nhất.">
+<style>
+:root{--bg:#eaf0ee;--paper:#fff;--ink:#14312b;--mute:#54706a;--line:#c9d6d2;--go:#0b6b57;--hot:#c8371d;--tint:#f4f8f6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10201c;--paper:#1a2e29;--ink:#e9f3f0;--mute:#a3bbb5;--line:#36504a;--go:#3fbf9f;--hot:#ff8d75;--tint:#20372f;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:36px 18px 60px}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}h2{font-size:19px;margin:0 0 10px}
+p{margin:0 0 10px}.m{color:var(--mute)}.lead{max-width:60ch;margin-bottom:18px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 13px}button:hover{border-color:var(--go)}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;align-items:start}@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr)}#res{order:-1}}
+section{margin-bottom:26px}
+.row{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line);align-items:end}.it{grid-template-columns:minmax(0,1fr) 84px 58px 66px 36px}
+.vo{grid-template-columns:repeat(4,minmax(0,1fr)) 36px}.vo .x{grid-column:5;grid-row:1}@media(max-width:520px){.it{grid-template-columns:minmax(0,1fr) 78px 50px 58px 34px;gap:6px}.vo{grid-template-columns:repeat(2,minmax(0,1fr))}.vo .x{grid-column:2;grid-row:auto;justify-self:end}}
+label{display:grid;gap:2px;font-size:12.5px;color:var(--mute);min-width:0}input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:7px 8px;width:100%;min-width:0;height:40px}
+.x{padding:7px 0;width:34px;height:40px}.ship{display:flex;gap:10px;flex-wrap:wrap}.ship label{width:110px}
+.sum b{display:block;font-size:44px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.save{color:var(--go);font-weight:700}
+.tip{background:var(--paper);border:2px dashed var(--hot);border-radius:10px;padding:12px 14px;margin:14px 0}.tip strong{color:var(--hot)}
+.bill{background:var(--paper);padding:16px 18px 24px;margin:0 0 14px;--z:8px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.bill h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;gap:10px}.bill div{display:flex;justify-content:space-between;gap:14px;padding:3px 0;font-variant-numeric:tabular-nums}.bill div span:first-child{min-width:0;overflow-wrap:anywhere}.bill .v{color:var(--go)}.bill .t{border-top:1px dashed var(--line);margin-top:6px;padding-top:9px;font-weight:700}
+.err{color:var(--hot);font-weight:600}details{margin-top:8px}summary{cursor:pointer;color:var(--go);font-weight:600}
+</style></head><body><main>
+<h1>Tách đơn sao cho rẻ nhất?</h1>
+<p class="lead m">Nhập giỏ hàng và voucher bạn đang có. Trang này thử mọi cách chia đơn và chỉ ra cách trả ít tiền nhất.</p>
+<div class="ex" id="ex"></div>
+<div class="g"><div>
+<section><h2>Giỏ hàng</h2><p class="m">Giá tính bằng nghìn đồng. Tối đa 10 món.</p><div id="items"></div><button id="ai">Thêm món</button></section>
+<section><h2>Phí ship mỗi shop, mỗi đơn (nghìn đồng)</h2><div class="ship" id="ship"></div></section>
+<section><h2>Voucher</h2><p class="m">Mỗi dòng dùng được một lần. Tối đa 8 voucher.</p><div id="vs"></div><button id="av">Thêm voucher</button></section>
+</div><div id="res" aria-live="polite"></div></div>
+<section class="m"><details><summary>Trang này tính theo quy tắc nào?</summary>
+<p>Mỗi đơn dùng tối đa một voucher toàn sàn, một mã freeship và một voucher cho mỗi shop. Voucher shop trừ trước; mức tối thiểu của voucher toàn sàn và freeship tính trên số tiền còn lại.</p>
+<p>Quy tắc thật của từng sàn có thể khác, nên hãy kiểm tra lại ở bước thanh toán. Dữ liệu bạn nhập chỉ nằm trong trình duyệt này.</p></details></section>
+</main>
+<script src="solver.js"></script>
+<script>
+const $=i=>document.getElementById(i),SH=["A","B","C"],el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const vnd=v=>Math.round(v).toLocaleString("vi-VN")+"đ",k=v=>(v/1000).toLocaleString("vi-VN")+"k";
+const EX={"Hai voucher giống nhau":{items:[["Áo thun",159,1,"A"],["Quần short",165,1,"A"],["Tất",29,1,"A"]],ship:[18,18,18],v:[["platform","d",30,150,""],["platform","d",30,150,""],["ship","d",18,0,""],["ship","d",18,0,""]]},
+"Ba shop, nhiều mã":{items:[["Sữa rửa mặt",189,1,"A"],["Kem chống nắng",245,1,"A"],["Ốp điện thoại",59,2,"B"],["Cáp sạc",89,1,"B"],["Bánh tráng",35,3,"C"]],ship:[22,16.5,30],v:[["platform","d",40,300,""],["platform","p",10,100,30],["platform","d",20,150,""],["ship","d",25,0,""],["ship","d",15,45,""],["A","d",20,199,""]]},
+"Thiếu một chút nữa":{items:[["Bình nước",139,1,"A"],["Khăn",45,1,"A"]],ship:[20,20,20],v:[["platform","d",50,200,""],["ship","d",20,0,""]]}};
+let S;try{S=JSON.parse(localStorage.getItem("voucher-split-cart"))}catch{}if(!S||!S.items)S=structuredClone(EX["Ba shop, nhiều mã"]);
+const field=(lab,val,on,o)=>{const l=el("label",null,lab),i=o?el("select"):el("input");if(o)o.forEach(([v,t])=>{const p=el("option",null,t);p.value=v;i.append(p)});else if(typeof val==="number"||val===""){i.type="number";i.min=0;i.step="any";i.inputMode="decimal"}i.value=val;i.oninput=()=>{on(i.type==="number"?(i.value===""?"":Math.max(0,+i.value)):i.value);go()};l.append(i);return l};
+const del=(a,i,n)=>{const b=el("button","x","×");b.setAttribute("aria-label","Xóa "+n);b.onclick=()=>{a.splice(i,1);form();go()};return b};
+function form(){
+ $("items").replaceChildren(...S.items.map((r,i)=>{const d=el("div","row it");d.append(field("Tên món",r[0]+"",v=>r[0]=v),field("Giá",r[1],v=>r[1]=v),field("SL",r[2],v=>r[2]=v),field("Shop",r[3],v=>r[3]=v,SH.map(s=>[s,s])),del(S.items,i,r[0]));return d}));
+ $("ship").replaceChildren(...SH.map((s,i)=>field("Shop "+s,S.ship[i],v=>S.ship[i]=v)));
+ $("vs").replaceChildren(...S.v.map((r,i)=>{const d=el("div","row vo");
+  d.append(field("Loại",r[0],v=>r[0]=v,[["platform","Toàn sàn"],["ship","Freeship"],...SH.map(s=>[s,"Shop "+s])]),
+  field(r[1]==="p"?"Giảm (%)":"Giảm (nghìn đ)",r[2],v=>r[2]=v),field("Đơn từ (nghìn đ)",r[3],v=>r[3]=v),
+  field("Kiểu",r[1],v=>{r[1]=v;form()},[["d","Trừ tiền"],["p","Phần trăm"]]),...(r[1]==="p"?[field("Tối đa (nghìn đ)",r[4],v=>r[4]=v)]:[]),del(S.v,i,"voucher"));return d}));
+ $("av").disabled=S.v.length>=8}
+$("ai").onclick=()=>{S.items.push(["Món mới",50,1,"A"]);form();go()};$("av").onclick=()=>{S.v.push(["platform","d",20,150,""]);form();go()};
+Object.keys(EX).forEach(n=>{const b=el("button",null,n);b.onclick=()=>{S=structuredClone(EX[n]);form();go()};$("ex").append(b)});
+const vname=v=>(v.kind==="platform"?"Voucher toàn sàn":v.kind==="ship"?"Freeship":"Voucher shop "+v.shop)+(v.pct?` ${v.value}%`:` ${k(v.value)}`)+(v.min?`, đơn từ ${k(v.min)}`:"");
+let timer;function go(){clearTimeout(timer);timer=setTimeout(run,180)}
+function run(){try{localStorage.setItem("voucher-split-cart",JSON.stringify(S))}catch{}
+ const R=$("res"),items=S.items.flatMap(r=>Array.from({length:Math.floor(r[2]||0)},()=>({name:r[0],price:Math.round((r[1]||0)*1000),shop:r[3]}))).filter(i=>i.price>0);
+ const V=S.v.filter(r=>r[2]>0).map(r=>({kind:SH.includes(r[0])?"shop":r[0],shop:SH.includes(r[0])?r[0]:null,pct:r[1]==="p",value:r[1]==="p"?Math.min(100,r[2]):Math.round(r[2]*1000),min:Math.round((r[3]||0)*1000),cap:r[1]==="p"&&r[4]?Math.round(r[4]*1000):null}));
+ const ship=Object.fromEntries(SH.map((s,i)=>[s,Math.round((S.ship[i]||0)*1000)]));
+ R.replaceChildren();if(!items.length){R.append(el("p",null,"Thêm ít nhất một món có giá để bắt đầu."));return}
+ if(items.length>10){R.append(el("p","err",`Giỏ đang có ${items.length} món. Hãy giảm còn 10 món để tính được chính xác.`));return}
+ const r=Solver.solve(items,V,ship),save=r.single-r.total,s=el("section","sum");
+ s.append(el("p",null,r.orders.length>1?`Chia thành ${r.orders.length} đơn, bạn trả`:"Cứ đặt một đơn, bạn trả"),el("b",null,vnd(r.total)));
+ s.append(el("p",save>0?"save":"m",save>0?`Rẻ hơn ${vnd(save)} so với gộp hết vào một đơn (${vnd(r.single)}).`:"Tách đơn không giúp rẻ hơn với giỏ hàng này."));R.append(s);
+ const t=items.length<10?Solver.topUp(items,V,ship,r.total):null;
+ if(t){const d=el("div","tip");d.append(el("strong",null,"Mua thêm lại rẻ hơn. "),document.createTextNode(`Thêm món khoảng ${k(t.gap)} ở shop ${t.shop} thì tổng chỉ còn ${vnd(t.total)}, ít hơn ${vnd(r.total-t.total)}, mà bạn có thêm một món.`));R.append(d)}
+ r.orders.forEach((o,i)=>{const b=el("div","bill"),h=el("h3"),line=(a,c,cl)=>{const d=el("div",cl);d.append(el("span",null,a),el("span",null,c));b.append(d)};
+  h.append(el("span",null,"Đơn "+(i+1)),el("span",null,vnd(o.cost)));b.append(h);
+  const m=new Map();o.items.forEach(x=>{const q=x.name+"|"+x.shop+"|"+x.price;m.set(q,[x,(m.get(q)?.[1]||0)+1])});
+  m.forEach(([x,n])=>line(`${x.name}${n>1?" × "+n:""} (shop ${x.shop})`,vnd(x.price*n)));if(o.fee)line("Phí ship",vnd(o.fee));
+  o.lines.forEach(([v,d])=>line(vname(v),"−"+vnd(d),"v"));line("Cần trả",vnd(o.cost),"t");R.append(b)})}
+form();run();
+</script></body></html>

@@ -1,0 +1,11 @@
+metric,value
+carts,3000.0
+best plan has 2+ orders (%),41.1
+one_order: not the cheapest (%),41.1
+one_order: average overpaid (VND),8038.5
+one_order: overpaid when wrong (VND),19574.2
+one_order: overpaid (% of best),1.5
+by_shop: not the cheapest (%),48.4
+by_shop: average overpaid (VND),9544.6
+by_shop: overpaid when wrong (VND),19706.8
+by_shop: overpaid (% of best),1.8
