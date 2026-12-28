@@ -4,7 +4,7 @@ You have a cart, a platform voucher, a shop voucher and two free-shipping codes.
 
 **Try it with your own cart (in Vietnamese):** https://yennguyen11185667-cyber.github.io/voucher-split-optimizer/
 
-![Demo](images/demo.png)
+[![One order costs 729,500 VND; the same cart split into three orders costs 684,000 VND](images/split.svg)](https://yennguyen11185667-cyber.github.io/voucher-split-optimizer/)
 
 ## What I found
 
@@ -22,6 +22,8 @@ I compared common habits with the exact best plan on 3,000 random carts:
 **For a shop or platform,** the same maths shows when a minimum spend makes customers add items, and when it only makes them split orders and raises delivery costs.
 
 ## How it works
+
+![The page: cart and vouchers on the left, the cheapest plan as receipts](images/demo.png)
 
 Every way to split the cart is considered, using dynamic programming over *(items already bought, vouchers already used)*. The answer is exact, not a guess.
 
