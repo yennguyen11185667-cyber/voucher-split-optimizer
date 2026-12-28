@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-label="One order costs 729,500 VND. The same cart split into three orders costs 684,000 VND.">
+<style>
+text{font:15px "Segoe UI",system-ui,-apple-system,Roboto,"DejaVu Sans",sans-serif;fill:inherit}
+.e{text-anchor:end}.c{text-anchor:middle}.s{font-size:14px;fill:#54706a}.t{font-size:27px;font-weight:700}
+.h{font-size:58px;font-weight:800;letter-spacing:-1.5px;fill:#fff}.y{fill:#ffd166}.p{font-size:20px;fill:#c4dcd5}.k{font-size:24px;font-weight:700;fill:#fff}
+.l,.r,.v,.one,.two{animation:9s infinite both}
+.l{animation-name:l}.r{animation-name:r}.v,.two{animation-name:v}.one{animation-name:o;opacity:0}
+@keyframes l{0%,22%{transform:translateX(16px)}30%,100%{transform:none}}
+@keyframes r{0%,22%{transform:translateX(-16px)}30%,100%{transform:none}}
+@keyframes v{0%,30%{opacity:0}38%,100%{opacity:1}}
+@keyframes o{0%,24%{opacity:1}30%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><path id="b" d="M0 92h200v330l-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10z" fill="#fff"/><path id="d" d="M14 318h172" stroke="#9bb3ac" stroke-dasharray="4 4"/></defs>
+<rect width="1200" height="460" rx="16" fill="#0f3d33"/>
+<text x="48" y="150" class="h">Same cart.</text>
+<g class="two"><text x="48" y="218" class="h y">45,500₫ less.</text></g>
+<text x="48" y="272" class="p">One order, or several? This solver checks</text>
+<text x="48" y="300" class="p">every way to split a cart with vouchers.</text>
+<text x="48" y="372" class="k">Try it with your own cart →</text>
+<g class="one c"><text x="852" y="62" class="k">One order: 729,500₫</text></g>
+<g class="two c"><text x="852" y="62" class="k">Three orders: 684,000₫</text></g>
+<g fill="#14312b">
+<g transform="translate(536)"><g class="l"><use href="#b"/><text x="14" y="126">Face wash</text><text x="14" y="151">Sunscreen</text><text x="14" y="176">Shipping</text><g class="e"><text x="186" y="126">189,000</text><text x="186" y="151">245,000</text><text x="186" y="176">22,000</text></g><g class="v"><g fill="#0b6b57"><text x="14" y="226">Shop voucher</text><text x="14" y="251">Platform</text><text x="14" y="276">Free shipping</text><g class="e"><text x="186" y="226">−20,000</text><text x="186" y="251">−40,000</text><text x="186" y="276">−15,000</text></g></g><use href="#d"/><text x="14" y="346" class="s">You pay</text><text x="186" y="380" class="e t">381,000₫</text></g></g></g>
+<g transform="translate(752)"><use href="#b"/><text x="14" y="126">Phone case ×2</text><text x="14" y="151">Charging cable</text><text x="14" y="176">Shipping</text><g class="e"><text x="186" y="126">118,000</text><text x="186" y="151">89,000</text><text x="186" y="176">16,500</text></g><g class="v"><g fill="#0b6b57"><text x="14" y="226">Platform</text><text x="186" y="226" class="e">−20,000</text></g><use href="#d"/><text x="14" y="346" class="s">You pay</text><text x="186" y="380" class="e t">203,500₫</text></g></g>
+<g transform="translate(968)"><g class="r"><use href="#b"/><text x="14" y="126">Rice paper ×3</text><text x="14" y="151">Shipping</text><g class="e"><text x="186" y="126">105,000</text><text x="186" y="151">30,000</text></g><g class="v"><g fill="#0b6b57"><text x="14" y="226">Platform 10%</text><text x="14" y="251">Free shipping</text><g class="e"><text x="186" y="226">−10,500</text><text x="186" y="251">−25,000</text></g></g><use href="#d"/><text x="14" y="346" class="s">You pay</text><text x="186" y="380" class="e t">99,500₫</text></g></g></g>
+<g class="one"><g fill="#0b6b57"><text x="566" y="226">Shop voucher</text><text x="566" y="251">Platform</text><text x="566" y="276">Free shipping</text><g class="e"><text x="738" y="226">−20,000</text><text x="738" y="251">−40,000</text><text x="738" y="276">−25,000</text></g></g><path d="M566 318h572" stroke="#9bb3ac" stroke-dasharray="4 4"/><text x="566" y="380" class="s">You pay</text><text x="1138" y="380" class="e t">729,500₫</text></g>
+</g>
+</svg>
